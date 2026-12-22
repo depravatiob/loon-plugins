@@ -1,0 +1,11 @@
+#!name=小黑盒自动签到
+#!desc=捕获 App 签到请求后每天定时重放签到，失败通知打开 App。首次使用先打开一次小黑盒 App 完成捕获。
+#!author=Ava
+#!homepage=https://github.com/depravatiob
+
+[Script]
+http-request ^https:\/\/api\.xiaoheihe\.cn\/(task\/sign_v3\/sign|account\/home|task\/list) script-path=https://raw.githubusercontent.com/depravatiob/loon-plugins/main/xiaoheihe-sign.js, requires-body=false, tag=小黑盒捕获签到请求
+cron "30 8 * * *" script-path=https://raw.githubusercontent.com/depravatiob/loon-plugins/main/xiaoheihe-sign.js, tag=小黑盒每日签到
+
+[Mitm]
+hostname = api.xiaoheihe.cn
