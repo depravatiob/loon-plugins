@@ -1,0 +1,37 @@
+#!name = 小红书🧭漫游
+
+#!desc = 将小红书评论、社交与核心接口分流至自定义策略组（IP 属地随所选节点），同时保留图片、视频等 CDN 资源的直连，不消耗代理流量。请在插件设置中点击「策略」选择目标节点或自定义策略组；如同时启用去广告类插件，建议将本插件置于其上方。仿抖音🧭漫游（talltze）结构制作。
+
+#!openUrl = https://apps.apple.com/app/id741292507
+
+#!author = Ava
+
+#!system = iOS, iPadOS
+
+#!date = 2026-12-26
+
+#!tag = 分流
+
+
+[Rule]
+
+# === 拦截小红书 HTTPDNS，防止下发国内纯 IP 绕过域名分流 ===
+DOMAIN-SUFFIX,xhsdns.com,REJECT
+DOMAIN-SUFFIX,xhsdns.net,REJECT
+
+
+# === 图片、视频、头像与静态资源 CDN（直连省流量）===
+DOMAIN-SUFFIX,xhscdn.com,DIRECT
+DOMAIN-SUFFIX,xhscdn.net,DIRECT
+DOMAIN-SUFFIX,xhscdn.cn,DIRECT
+DOMAIN-SUFFIX,xhsos.com,DIRECT
+
+
+# === 小红书评论、社交与核心 API（走插件设置中选择的节点或自定义策略组，IP 属地随节点）===
+# edith.xiaohongshu.com 为核心接口（评论/发布/社交均经此），整域后缀覆盖其余子域
+DOMAIN-SUFFIX,xiaohongshu.com,PROXY
+DOMAIN-SUFFIX,xiaohongshu.cn,PROXY
+DOMAIN-SUFFIX,xiaohongshu.net,PROXY
+DOMAIN-SUFFIX,rednote.com,PROXY
+DOMAIN-SUFFIX,xhslink.com,PROXY
+DOMAIN-SUFFIX,xhslink.cn,PROXY
